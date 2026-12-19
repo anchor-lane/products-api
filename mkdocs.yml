@@ -1,0 +1,6 @@
+site_name: product
+site_description: "Products"
+nav:
+  - Overview: index.md
+plugins:
+  - techdocs-core

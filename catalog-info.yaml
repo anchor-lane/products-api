@@ -1,0 +1,36 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: product
+  description: "Products"
+  annotations:
+    github.com/project-slug: dev-forge-tiger/products-api
+    backstage.io/techdocs-ref: dir:.
+    backstage.io/kubernetes-id: product
+    argocd/app-name: product-dev
+    grafana/dashboard-selector: "tags @> 'product'"
+  tags: [nodejs, typescript, express]
+  links:
+    - url: https://product.dev.forge.localtest.me/docs
+      title: API docs (dev)
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:platform
+  system: forge
+  providesApis: [product-api]
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: product-api
+  description: HTTP API of product.
+  annotations:
+    github.com/project-slug: dev-forge-tiger/products-api
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: group:platform
+  system: forge
+  definition:
+    $text: ./openapi.json

@@ -64,3 +64,7 @@ Argo CD then syncs the Helm chart in `charts/product/` to namespace `platform-de
 
 The service follows the Forge service contract (ports, probes, metrics, auth, labels); keep
 those parts as they are so the platform's dashboards, probes and SSO keep working.
+
+## Releases
+
+`release/1.0` is the 1.0 release branch: fixes merged here get a signed image (no dev deploy) and reach prod through `promote` (Forge ADR 0013).

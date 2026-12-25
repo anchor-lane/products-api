@@ -21,13 +21,6 @@ export function createApp({ db, verifyToken, logger }: AppDeps): express.Express
   const app = express();
   app.disable('x-powered-by');
   app.use(httpMetrics);
-  // Rollback demo (Forge roadmap week 5): deliberately fail every request that arrives through
-  // the ingress. Tests and kubelet probes call the pod directly, so CI passes and pods stay
-  // ready; only the canary analysis can catch it. Reverted by the next PR.
-  app.use((req, _res, next) => {
-    if (req.headers['x-forwarded-for']) throw new HttpError(500, 'rollback demo: broken release');
-    next();
-  });
   app.use(pinoHttp(httpLoggerOptions(logger)));
   app.use(express.json());
 

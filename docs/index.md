@@ -31,7 +31,7 @@ Keycloak default) and `realm_access.roles` (realm roles).
 |---|---|---|
 | dev | <https://product.dev.forge.localtest.me> | `platform-dev` |
 
-Deployments are driven by Argo CD from `anchor-lane/forge-gitops` (`dev/product/`).
+Deployments are driven by Argo CD from `anchor-lane/gitops` (`dev/product/`).
 CI writes the image tag there after every build on `main`.
 
 ## Configuration

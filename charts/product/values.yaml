@@ -1,9 +1,9 @@
-# Defaults for product. The GitOps repo (dev-forge-tiger/forge-gitops,
+# Defaults for product. The GitOps repo (anchor-lane/forge-gitops,
 # <env>/product/values.yaml) overrides image.tag, ingress.host, oidc and database
 # per environment; see the service contract, "Helm chart values".
 
 image:
-  repository: ghcr.io/dev-forge-tiger/product
+  repository: ghcr.io/anchor-lane/product
   tag: ""                 # git SHA, set by CI in the GitOps repo; defaults to appVersion
   pullPolicy: IfNotPresent
 

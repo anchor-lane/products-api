@@ -44,7 +44,7 @@ init container runs `prisma migrate deploy` before the new version starts.
 
 Push to `main`. The CI workflow (`.github/workflows/ci.yml`, the platform's reusable pipeline)
 lints, tests, builds and scans the image, pushes it to `ghcr.io/anchor-lane/product`
-and bumps `image.tag` in `anchor-lane/forge-gitops` (`dev/product/values.yaml`).
+and bumps `image.tag` in `anchor-lane/gitops` (`dev/product/values.yaml`).
 Argo CD then syncs the Helm chart in `charts/product/` to namespace `platform-dev`:
 <https://product.dev.forge.localtest.me>.
 

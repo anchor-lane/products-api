@@ -2,7 +2,7 @@
 
 Products
 
-An Express 5 service on Node.js 22 and PostgreSQL, created from the Forge `express-service` golden path.
+An Express 5 service on Node.js 22 and PostgreSQL, created from the Anchorlane `express-service` golden path.
 Owner: `platform`. Docs: TechDocs in the portal (`docs/`).
 
 ## Run locally
@@ -14,7 +14,7 @@ Needs Node.js 22.12+, corepack and a PostgreSQL you can reach (e.g. `podman run 
 corepack enable
 pnpm install                 # also generates the Prisma client
 export DATABASE_URL=postgresql://postgres:dev@localhost:5432/postgres
-export OIDC_ISSUER_URL=https://keycloak.forge.localtest.me/realms/forge
+export OIDC_ISSUER_URL=https://keycloak.anchor.localtest.me/realms/anchor
 export OIDC_AUDIENCE=product
 pnpm exec prisma migrate deploy
 pnpm dev                     # tsx watch on :8080
@@ -46,7 +46,7 @@ Push to `main`. The CI workflow (`.github/workflows/ci.yml`, the platform's reus
 lints, tests, builds and scans the image, pushes it to `ghcr.io/anchor-lane/product`
 and bumps `image.tag` in `anchor-lane/gitops` (`dev/product/values.yaml`).
 Argo CD then syncs the Helm chart in `charts/product/` to namespace `platform-dev`:
-<https://product.dev.forge.localtest.me>.
+<https://product.dev.anchor.localtest.me>.
 
 ## Layout
 
@@ -62,5 +62,5 @@ Argo CD then syncs the Helm chart in `charts/product/` to namespace `platform-de
 | `charts/product/` | Helm chart: Deployment, Service, Ingress, HPA, ServiceMonitor, CloudNativePG cluster |
 | `test/` | Vitest + Supertest |
 
-The service follows the Forge service contract (ports, probes, metrics, auth, labels); keep
+The service follows the Anchorlane service contract (ports, probes, metrics, auth, labels); keep
 those parts as they are so the platform's dashboards, probes and SSO keep working.
